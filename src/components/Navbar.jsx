@@ -77,7 +77,9 @@ function Navbar() {
           </ul>
         </nav>
         <div>
-          <CartWidget />
+          <NavLink to="/cart">
+            <CartWidget />
+          </NavLink>
         </div>
       </div>
     </div>

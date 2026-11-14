@@ -94,7 +94,7 @@ function getProducts() {
     return new Promise((resolve) => {
         setTimeout(() => {
             resolve(productos);
-        }, 200);
+        }, 1000);
     })
 }
 
@@ -109,7 +109,7 @@ function getProductById(productId){
             } else{
                 reject("No se encontro el producto");
             }
-        }, 200)
+        }, 1000)
     })
 }
 
