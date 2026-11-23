@@ -1,36 +1,50 @@
-import getProducts from "../mock/asyncMock";
 import { useState, useEffect } from "react";
 import ItemList from "./ItemList";
 import { useParams } from "react-router-dom";
 import Loader from "./Loader";
 import NotFound from "./NotFound";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "../config/config";
 
 function ItemListContainer() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const { id } = useParams();
+
   const categoriasValidas = [
     "cafe-en-grano",
     "panaderia",
     "pasteleria",
     "catalogo-de-bebidas",
   ];
-  const [categoriaInvalida, setCategoriaInvalida] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     setLoading(true);
+
     const cargarProductos = async () => {
-      const productos = await getProducts();
-      const categoria = id ? id.replaceAll("-", " ") : null;
-      if (categoria) {
-        const productosFiltrados = productos.filter((producto) => {
-          return producto.category.toLowerCase() === categoria.toLowerCase();
+      try {
+        const productosRef = collection(db, "productos");
+        const categoria = id
+          ? id
+              .replaceAll("-", " ")
+              .replace(/^./, (letra) => letra.toUpperCase())
+          : null;
+        const consulta = categoria
+          ? query(productosRef, where("category", "==", categoria))
+          : productosRef;
+        const respuesta = await getDocs(consulta);
+
+        const productos = respuesta.docs.map((doc) => {
+          return doc.data();
         });
-        setItems(productosFiltrados);
-      } else {
+
         setItems(productos);
+      } catch (error) {
+        console.error("Error al cargar productos:", error);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     };
 
     cargarProductos();
@@ -39,6 +53,7 @@ function ItemListContainer() {
   if (id && !categoriasValidas.includes(id)) {
     return <NotFound />;
   }
+
   return (
     <div className="bg-[#010326] px-4">
       {loading === true ? <Loader /> : <ItemList items={items} />}

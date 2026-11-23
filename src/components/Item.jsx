@@ -1,13 +1,19 @@
 import { NavLink } from "react-router-dom";
 
+const imagenes = import.meta.glob("../assets/logosCafes/*", {
+  eager: true,
+  import: "default",
+});
+
 function Item({ item }) {
+  const imagen = imagenes[`../assets/logosCafes/${item.img}`];
   return (
     <div className="flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-[#17192D] p-4 shadow-xl">
       <div className="flex gap-4">
         <div className="flex w-2/5 shrink-0 items-center justify-center rounded-xl bg-[#222438] p-3">
           <img
             className="h-40 w-full object-contain"
-            src={item.img}
+            src={imagen}
             alt={item.textAlt}
           />
         </div>
