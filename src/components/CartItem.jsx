@@ -1,7 +1,13 @@
 import { useCart } from "../context/CartContext";
 import toast from "react-hot-toast";
 
+const imagenes = import.meta.glob("../assets/logosCafes/*", {
+  eager: true,
+  import: "default",
+});
+
 function CartItem({ item }) {
+  const imagen = imagenes[`../assets/logosCafes/${item.img}`];
   const { removeItem, updateQuantity } = useCart();
   function eliminarProducto() {
     removeItem(item.id);
@@ -11,9 +17,9 @@ function CartItem({ item }) {
   return (
     <div className="flex flex-col gap-4 rounded-xl bg-[#17192D] p-4 sm:flex-row sm:items-center">
       <img
-        src={item.img}
+        src={imagen}
         alt={item.textAlt}
-        className="h-28 w-full rounded-lg bg-[#222438] object-contain sm:w-28"
+        className="h-28 w-full rounded-lg bg-[#222438] object-contain sm:w-28 rounded-lg"
       />
 
       <div className="flex-1">

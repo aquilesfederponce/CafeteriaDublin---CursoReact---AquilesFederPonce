@@ -10,9 +10,9 @@ function Item({ item }) {
   return (
     <div className="flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-[#17192D] p-4 shadow-xl">
       <div className="flex gap-4">
-        <div className="flex w-2/5 shrink-0 items-center justify-center rounded-xl bg-[#222438] p-3">
+        <div className="flex w-2/5 shrink-0 overflow-hidden items-center justify-center rounded-xl bg-[#222438] p-3">
           <img
-            className="h-40 w-full object-contain"
+            className="h-40 w-full object-contain rounded-xl"
             src={imagen}
             alt={item.textAlt}
           />

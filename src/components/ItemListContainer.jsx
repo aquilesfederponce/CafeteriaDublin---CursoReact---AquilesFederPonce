@@ -9,6 +9,7 @@ import { db } from "../config/config";
 function ItemListContainer() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const { id } = useParams();
 
   const categoriasValidas = [
@@ -21,6 +22,7 @@ function ItemListContainer() {
   useEffect(() => {
     window.scrollTo(0, 0);
     setLoading(true);
+    setError(false);
 
     const cargarProductos = async () => {
       try {
@@ -30,9 +32,11 @@ function ItemListContainer() {
               .replaceAll("-", " ")
               .replace(/^./, (letra) => letra.toUpperCase())
           : null;
+
         const consulta = categoria
           ? query(productosRef, where("category", "==", categoria))
           : productosRef;
+
         const respuesta = await getDocs(consulta);
 
         const productos = respuesta.docs.map((doc) => {
@@ -42,6 +46,7 @@ function ItemListContainer() {
         setItems(productos);
       } catch (error) {
         console.error("Error al cargar productos:", error);
+        setError(true);
       } finally {
         setLoading(false);
       }
@@ -54,9 +59,26 @@ function ItemListContainer() {
     return <NotFound />;
   }
 
+  if (loading) {
+    return (
+      <div className="min-h-[calc(100vh-112px)] bg-[#010326]">
+        <Loader />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <NotFound
+        titulo="¡Ups! Algo salió mal"
+        mensaje="No pudimos cargar los productos. Intentá nuevamente más tarde."
+      />
+    );
+  }
+
   return (
     <div className="bg-[#010326] px-4">
-      {loading === true ? <Loader /> : <ItemList items={items} />}
+      <ItemList items={items} />
     </div>
   );
 }

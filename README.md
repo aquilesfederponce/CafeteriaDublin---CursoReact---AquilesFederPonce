@@ -20,3 +20,28 @@ Logre enormes avances en esta preentrega. El proyecto ya tomo forma de E-Commerc
 
 Actualización Pre-entrega 6:
 Actualizacion Nº 6 del proyecto, de las mas largas y completas ya que logré integrar satisfactoriamente la logica y el circuito casi completo del carrito de compras con la implementacion de Context al proyecto. En esta ocasión sume los nuevos componentes llamados Loader.jsx, Cart.jsx y CartItem.jsx ademas de la carpeta context y el componente CartContext.jsx encargado principalmente de envolver toda la aplicación y exponer a la misma a los cambios del carrito. Implemente la misma idea de ItemListContainer e ItemList donde Cart se encarga de recorrer el array cart y luego ItemCart muestra el detalle de cada producto del carrito. Implemente la posibilidad de manejar las cantidades desde el carrito ademas de los botones para eliminar el producto y vaciar el carrito. Implemente mediante renderizados condicionales un componente Loader.jsx para las cargas asincronicas y sume al proyecto SweetAlert2 y React Hot Toast para mostrar pequeños mensajes ante los eventos del usuario. Todo manteniendo la estetica de la aplicación con tailwind.
+
+Actualización Pre-entrega 7:
+LLegue a la penultima preentrega del proyecto, la más cargadita en mi opinión. En esta preentrega agruege muchisimas cosas entre funcionalidades y componentes debido a la integración de Firebase al proyecto. En primer lugar agregue firestore al proyecto, creando su archivo de configuración en la carpeta config, ademas de agregar ciertas reglas para el proyecto. Una vez logrado esto, migré mi array de productos, que hasta el momento se trataban unicamente de cafes, a firebase y cree nuevos objetos para el resto de las categorias, que son Panadería, Pastelería y Catálogo de bebidas.
+Una vez creado todos los productos elimine mi archivo mock que simulaba una carga asincronica para aplicar una carga desde firebase trayendo dichos productos y filtrandolos mediante categoria aplicando where(), query() y getDocs(). Esta logica fue aplicada tanto en ItemListContainer e ItemDetailContainer. Ajuste los estados de Try y Catch de la carga asincrona y reutilize mi componente NotFound.jsx para que se monte este componente ante un error. Una vez terminado los productos seguí con la logica correspondiente a la autenticación de usuarios creando el contexto AuthContext.jsx para manejar el sistema de usuarios. Cree el componente Login.jsx para montar la parte del inicio de sesíon o registro del usuario y actualize ela interfaz del navbar para que muestre si su sesión esta iniciada o no, y que se pueda cerrar en cualquier momento. Finalizado esto, cree una proteccíon a la compra si el usuario no esta logeado, haciendo que se redirija a la pantalla de login si este no estaba logeado. Por ultimo implemente las ordenes de compra con un formulario para que el usuario deje sus datos y el pedido es guardado con su propio id.
+
+### Configuración de Firebase
+
+Para ejecutar el proyecto de manera local es necesario configurar las variables de entorno correspondientes a Firebase.
+
+1. Crear un archivo `.env` en la raíz del proyecto.
+2. Tomar como referencia el archivo `.env.example`.
+3. Completar las variables con las credenciales de configuración de Firebase.
+
+Las variables necesarias son:
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+
+Una vez configuradas las variables, ejecutar `npm install` y luego `npm run dev` para iniciar la aplicación.
+
+**Importante:** El archivo `.env` no está incluido en el repositorio por motivos de seguridad y para cumplir satisfactoriamente con la consigna propuesta en la plataforma. En caso de querer clonar el proyecto y ejecutarlo localmente, podés solicitar las credenciales mediante un mensaje por la plataforma de entrega.

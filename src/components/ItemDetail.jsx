@@ -2,8 +2,14 @@ import ItemCount from "./ItemCount";
 import { useCart } from "../context/CartContext";
 import toast from "react-hot-toast";
 
+const imagenes = import.meta.glob("../assets/logosCafes/*", {
+  eager: true,
+  import: "default",
+});
+
 function ItemDetail({ producto }) {
   const { addItem } = useCart();
+  const imagen = imagenes[`../assets/logosCafes/${producto.img}`];
 
   function agregarAlCarrito(cantidad) {
     const resultado = addItem(producto, cantidad);
@@ -19,9 +25,9 @@ function ItemDetail({ producto }) {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 rounded-2xl bg-[#17192D] p-5 shadow-xl md:grid-cols-2 md:gap-8 md:p-8">
         <div className="flex min-h-64 items-center justify-center rounded-xl bg-[#222438] p-5">
           <img
-            src={producto.img}
+            src={imagen}
             alt={producto.textAlt}
-            className="max-h-72 w-full object-contain"
+            className="max-h-72 w-full object-contain rounded-lg"
           />
         </div>
 
