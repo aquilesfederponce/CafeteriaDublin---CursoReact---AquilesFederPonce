@@ -3,10 +3,10 @@ import logo from "../assets/logo cafe Dublin.png";
 
 function Footer() {
   return (
-    <footer className="border-t border-[#D97F30]/30 bg-[#080A14] px-10 py-8 text-[#F5E6D3]">
-      <div className="mx-auto grid w-full max-w-5xl grid-cols-2 items-center justify-items-center gap-12 px-16 py-12">
+    <footer className="border-t border-[#D97F30]/30 bg-[#080A14] px-4 py-8 text-[#F5E6D3] sm:px-8">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center justify-items-center gap-8 py-8 sm:grid-cols-2 sm:gap-12 sm:py-12">
         <img
-          className="h-32 w-auto object-contain"
+          className="h-24 w-auto object-contain sm:h-32"
           src={logo}
           alt="Logo Cafetería Dublin"
         />
@@ -18,7 +18,7 @@ function Footer() {
                 to="/"
                 end
                 className={({ isActive }) =>
-                  `text-l font-medium transition-colors duration-200 hover:text-[#D97F30] ${
+                  `font-medium transition-colors duration-200 hover:text-[#D97F30] ${
                     isActive ? "text-[#D97F30]" : "text-[#F5E6D3]"
                   }`
                 }
@@ -26,50 +26,50 @@ function Footer() {
                 Inicio
               </NavLink>
             </li>
-            <li className="navbar__li">
+            <li>
               <NavLink
+                to="/category/cafe-en-grano"
                 className={({ isActive }) =>
-                  `text-l font-medium transition-colors duration-200 hover:text-[#D97F30] ${
+                  `font-medium transition-colors duration-200 hover:text-[#D97F30] ${
                     isActive ? "text-[#D97F30]" : "text-[#F5E6D3]"
                   }`
                 }
-                to="/category/cafe-en-grano"
               >
                 Café en grano
               </NavLink>
             </li>
-            <li className="navbar__li">
+            <li>
               <NavLink
+                to="/category/panaderia"
                 className={({ isActive }) =>
-                  `text-l font-medium transition-colors duration-200 hover:text-[#D97F30] ${
+                  `font-medium transition-colors duration-200 hover:text-[#D97F30] ${
                     isActive ? "text-[#D97F30]" : "text-[#F5E6D3]"
                   }`
                 }
-                to={"/category/panaderia"}
               >
                 Panadería
               </NavLink>
             </li>
-            <li className="navbar__li">
+            <li>
               <NavLink
+                to="/category/pasteleria"
                 className={({ isActive }) =>
-                  `text-l font-medium transition-colors duration-200 hover:text-[#D97F30] ${
+                  `font-medium transition-colors duration-200 hover:text-[#D97F30] ${
                     isActive ? "text-[#D97F30]" : "text-[#F5E6D3]"
                   }`
                 }
-                to="/category/pasteleria"
               >
                 Pastelería
               </NavLink>
             </li>
-            <li className="navbar__li">
+            <li>
               <NavLink
+                to="/category/catalogo-de-bebidas"
                 className={({ isActive }) =>
-                  `text-l font-medium transition-colors duration-200 hover:text-[#D97F30] ${
+                  `font-medium transition-colors duration-200 hover:text-[#D97F30] ${
                     isActive ? "text-[#D97F30]" : "text-[#F5E6D3]"
                   }`
                 }
-                to="/category/catalogo-de-bebidas"
               >
                 Catálogo de bebidas
               </NavLink>

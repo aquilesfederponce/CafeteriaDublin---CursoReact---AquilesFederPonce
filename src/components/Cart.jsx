@@ -27,7 +27,7 @@ function Cart() {
   async function finalizarCompra() {
     if (!usuario) {
       toast("Para finalizar tu compra, primero iniciá sesión.");
-      navigate("/login");
+      navigate("/login", { state: { desde: "/cart" } });
       return;
     }
 
@@ -328,7 +328,7 @@ function Cart() {
                   onClick={() => {
                     if (!usuario) {
                       toast("Para continuar, primero iniciá sesión.");
-                      navigate("/login");
+                      navigate("/login", { state: { desde: "/cart" } });
                       return;
                     }
 

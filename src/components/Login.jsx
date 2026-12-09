@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import Loader from "./Loader";
 
 function Login() {
@@ -12,12 +12,14 @@ function Login() {
   const [password, setPassword] = useState("");
   const [modoRegistro, setModoRegistro] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const destino = location.state?.desde || "/";
 
   useEffect(() => {
     if (!cargando && usuario) {
-      navigate("/");
+      navigate(destino, { replace: true });
     }
-  }, [usuario, cargando, navigate]);
+  }, [usuario, cargando, navigate, destino]);
 
   function mostrarError(error) {
     switch (error.code) {
@@ -69,7 +71,7 @@ function Login() {
         toast.success("¡Bienvenido a Cafetería Dublin!");
       }
 
-      navigate("/");
+      navigate(destino, { replace: true });
     } catch (error) {
       mostrarError(error);
     }
@@ -79,7 +81,7 @@ function Login() {
     try {
       await iniciarSesionGoogle();
       toast.success("¡Bienvenido a Cafetería Dublin!");
-      navigate("/");
+      navigate(destino, { replace: true });
     } catch (error) {
       mostrarError(error);
     }
